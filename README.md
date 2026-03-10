@@ -6,7 +6,7 @@ Este projeto fornece um preset reutilizável de testes projetado para aplicaçõ
 
 Ele demonstra uma estratégia completa de testes cobrindo testes unitários, testes de componentes, testes de integração e testes end-to-end tanto para aplicações web quanto mobile.
 
-![JavaScript](https://img.shields.io/badge/JavaScript-Ready-yellow)
+![JavaScript](https://img.shields.io/badge/JavaScript-Ready-blue)
 ![Tests](https://img.shields.io/badge/tests-177%2B-green)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
