@@ -1,5 +1,15 @@
 # Bateria de Testes Universal 🧪
 
+## 🎯 Propósito
+
+Este projeto fornece um preset reutilizável de testes projetado para aplicações modernas em JavaScript.
+
+Ele demonstra uma estratégia completa de testes cobrindo testes unitários, testes de componentes, testes de integração e testes end-to-end tanto para aplicações web quanto mobile.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-Ready-yellow)
+![Tests](https://img.shields.io/badge/tests-177%2B-green)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 Preset de testes reutilizável para projetos TypeScript/React/React Native com suporte a:
 
 - ✅ **Testes Unitários** (Jest)
