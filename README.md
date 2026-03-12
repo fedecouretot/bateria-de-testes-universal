@@ -1,6 +1,6 @@
 # 🧪 Batería de Tests Universal v2.0
 
-**Tests para Web y Mobile** - Playwright, Cypress y Detox integrados.
+**Tests para Web y Mobile** - Playwright, Cypress y Maestro integrados.
 
 Genera **reportes PDF profesionales** con gráficos listos para presentar.
 
@@ -30,12 +30,12 @@ npm test -- --url=https://tu-sitio.com
 | **Playwright** | Smoke + Auth + Persistencia | `npm test -- --url=URL` |
 | **Cypress** | Smoke + Auth | `npm run cypress:run` |
 
-### 📱 Mobile Testing (Detox)
+### 📱 Mobile Testing (Maestro)
 
 | Plataforma | Tests | Comando |
 |------------|-------|---------|
-| **iOS** | Smoke + Auth + Persistencia | `npm run test:mobile` |
-| **Android** | Smoke + Auth + Persistencia | `npm run test:mobile:android` |
+| **iOS** | Smoke + Auth + Orders | `npm run maestro:all` |
+| **Android** | Smoke + Auth + Orders | `npm run maestro:all` |
 
 ---
 
@@ -102,39 +102,55 @@ CYPRESS_BASE_URL=https://tu-sitio.com npm run cypress:run
 
 ---
 
-## 📱 Mobile Tests (Detox)
+## 📱 Mobile Tests (Maestro)
 
 ### Requisitos
 - **iOS**: Xcode + Simulador
 - **Android**: Android Studio + Emulador
+- **Maestro CLI**: `npm run maestro:install`
 
-### Build de la App
+### Instalar Maestro
 ```bash
-# iOS
-npm run test:mobile:build:ios
+# Instalar CLI (uma vez)
+npm run maestro:install
 
-# Android  
-npm run test:mobile:build:android
+# ou manualmente
+curl -Ls "https://get.maestro.mobile.dev" | bash
+```
+
+### Configurar App
+```bash
+# Configurar variáveis de ambiente
+export APP_ID="com.seuapp.id"
+export TEST_EMAIL="seu_email"
+export TEST_PASSWORD="sua_senha"
 ```
 
 ### Ejecutar Tests
 ```bash
-# iOS Simulator
-npm run test:mobile
+# Smoke tests
+npm run maestro:smoke
 
-# Android Emulator
-npm run test:mobile:android
+# Login flow
+npm run maestro:login
+
+# Logout flow
+npm run maestro:logout
+
+# Orders flow
+npm run maestro:orders
+
+# Todos los tests
+npm run maestro:all
 ```
 
-### Configurar App
-Editar `.detoxrc.js` con las rutas de tu app:
-```javascript
-apps: {
-  'ios.debug': {
-    binaryPath: 'ruta/a/tu/app.app',
-    build: 'comando para compilar',
-  },
-}
+### Ferramentas Úteis
+```bash
+# Maestro Studio (visual, para criar testes)
+npm run maestro:studio
+
+# Gravar novo fluxo
+npm run maestro:record
 ```
 
 ---
@@ -192,23 +208,32 @@ bateria-testes-universal/
 │   └── run-tests.ts         # CLI Playwright
 ├── cypress/
 │   ├── e2e/
-│   │   ├── smoke.cy.ts      # 🔥 Cypress Smoke
-│   │   └── auth.cy.ts       # 🔐 Cypress Auth
+│   │   └── CRM/
+│   │       ├── Login/       # 🔐 Login tests
+│   │       ├── Orders/      # 📦 Orders tests
+│   │       └── Registers/   # 📝 Cadastros tests
 │   └── support/
-│       ├── commands.ts
+│       ├── commands.ts      # Comandos customizados
 │       └── e2e.ts
+├── maestro/
+│   ├── config.yaml          # ⚙️ Config Maestro
+│   └── flows/
+│       ├── smoke.yaml       # 🔥 Smoke tests
+│       ├── login.yaml       # 🔐 Login flow
+│       ├── logout.yaml      # 🚪 Logout flow
+│       └── orders.yaml      # 📦 Orders flow
 ├── tests/
 │   ├── smoke/
 │   │   └── smoke.test.ts    # 🔥 Playwright Smoke
 │   ├── auth/
 │   │   └── auth.test.ts     # 🔐 Playwright Auth
-│   └── mobile/
-│       ├── smoke.test.ts    # 📱 Detox Smoke
-│       ├── auth.test.ts     # 📱 Detox Auth
-│       └── persistence.test.ts
+│   └── orders/
+│       └── orders.test.ts   # 📦 Playwright Orders
 ├── reports/
-│   └── report-generator.ts
-├── .detoxrc.js              # 📱 Config Detox
+│   └── output/              # 📊 Relatórios gerados
+├── configs/
+│   └── selectors/
+│       └── crm-selectors.ts # 🎯 Seletores data-testid
 ├── cypress.config.ts        # 🌐 Config Cypress
 └── package.json
 ```
@@ -227,7 +252,12 @@ bateria-testes-universal/
 
 - name: Cypress Tests
   run: |
-    npm run cypress:run
+    npm run test:crm
+    
+- name: Mobile Tests (Maestro)
+  run: |
+    curl -Ls "https://get.maestro.mobile.dev" | bash
+    maestro test maestro/flows/
 ```
 
 ---
@@ -236,8 +266,8 @@ bateria-testes-universal/
 
 - Node.js 18+
 - **Para Cypress**: Chrome/Firefox
-- **Para Detox iOS**: macOS + Xcode
-- **Para Detox Android**: Android Studio + Java
+- **Para Maestro iOS**: macOS + Xcode + Simulador
+- **Para Maestro Android**: Android Studio + Emulador
 
 ---
 

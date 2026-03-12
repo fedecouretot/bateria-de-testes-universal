@@ -1,7 +1,7 @@
 {
   "name": "@bateria-testes/universal",
   "version": "2.0.0",
-  "description": "Batería de Tests Universal - Web (Playwright + Cypress) + Mobile (Detox)",
+  "description": "Batería de Tests Universal - Web (Playwright + Cypress) + Mobile (Maestro)",
   "main": "cli/run-tests.ts",
   "scripts": {
     "test": "npx ts-node cli/run-tests.ts",
@@ -26,12 +26,17 @@
     "test:crm:pdf": "cypress run --spec 'cypress/e2e/CRM/**/*.cy.js' --browser chrome && node scripts/generate-pdf.js",
     
     "pdf": "node scripts/generate-pdf.js",
-    "test:mobile": "detox test --configuration ios.sim.debug",
-    "test:mobile:android": "detox test --configuration android.emu.debug",
-    "test:mobile:build:ios": "detox build --configuration ios.sim.debug",
-    "test:mobile:build:android": "detox build --configuration android.emu.debug",
     "report:open": "open reports/output/",
-    "playwright:install": "playwright install chromium"
+    "playwright:install": "playwright install chromium",
+    
+    "maestro:install": "curl -Ls 'https://get.maestro.mobile.dev' | bash",
+    "maestro:smoke": "maestro test maestro/flows/smoke.yaml",
+    "maestro:login": "maestro test maestro/flows/login.yaml",
+    "maestro:logout": "maestro test maestro/flows/logout.yaml",
+    "maestro:orders": "maestro test maestro/flows/orders.yaml",
+    "maestro:all": "maestro test maestro/flows/",
+    "maestro:record": "maestro record",
+    "maestro:studio": "maestro studio"
   },
   "keywords": [
     "testing",
@@ -39,7 +44,7 @@
     "auth-tests",
     "playwright",
     "cypress",
-    "detox",
+    "maestro",
     "mobile-testing",
     "pdf-report",
     "web-testing"
@@ -49,15 +54,11 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@types/detox": "^17.14.3",
-    "@types/jest": "^30.0.0",
     "@types/node": "^22.0.0",
     "cypress": "^15.11.0",
     "cypress-file-upload": "^5.0.8",
     "cypress-xpath": "^2.0.1",
-    "detox": "^20.47.0",
     "dotenv": "^17.3.1",
-    "jest": "^30.2.0",
     "playwright": "^1.58.2",
     "puppeteer": "^24.38.0",
     "ts-node": "^10.9.2",

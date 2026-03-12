@@ -1,0 +1,18 @@
+# Maestro Configuration
+# https://maestro.mobile.dev/
+
+# App configuration
+appId: ${APP_ID}
+
+# Environment variables (set before running)
+# export APP_ID="com.yourapp.id"
+# export TEST_EMAIL="your_email"
+# export TEST_PASSWORD="your_password"
+
+# Default settings
+onFlowStart:
+  - clearState
+
+# Timeouts
+initFlow:
+  appId: ${APP_ID}

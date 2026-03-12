@@ -1,0 +1,39 @@
+# Logout Flow Test
+# Testa o fluxo de logout do app
+
+appId: ${APP_ID}
+name: Logout Flow
+
+---
+
+# Pré-requisito: fazer login primeiro
+- runFlow: login.yaml
+
+# Navega para o menu do usuário / perfil
+- tapOn:
+    text: ".*[Pp]erfil.*|.*[Pp]rofile.*|.*[Mm]enu.*"
+    optional: true
+- tapOn:
+    id: "user-menu"
+    optional: true
+
+# Clica em logout/sair
+- tapOn:
+    text: ".*[Ss]air.*|.*[Ll]ogout.*|.*[Ss]ign [Oo]ut.*"
+    optional: true
+- tapOn:
+    id: "logout-button"
+    optional: true
+
+# Confirma logout se houver modal
+- tapOn:
+    text: ".*[Cc]onfirmar.*|.*[Ss]im.*|.*[Yy]es.*|.*[Oo]k.*"
+    optional: true
+
+# Verifica se voltou para a tela de login
+- assertVisible:
+    text: ".*[Ll]ogin.*|.*[Ee]ntrar.*|.*[Ss]ign [Ii]n.*"
+    timeout: 10000
+
+# Screenshot de sucesso
+- takeScreenshot: logout_success

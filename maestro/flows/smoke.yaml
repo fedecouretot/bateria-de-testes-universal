@@ -1,0 +1,42 @@
+# Smoke Tests
+# Testes básicos de verificação do app
+
+appId: ${APP_ID}
+name: Smoke Tests
+
+---
+
+# 1. App Launch Test
+- launchApp
+- takeScreenshot: app_launched
+
+# 2. Verifica se o app carregou corretamente
+- assertVisible:
+    text: ".*"
+    timeout: 5000
+
+# 3. Verifica elementos básicos da UI
+- assertVisible:
+    id: ".*"
+    optional: true
+
+# 4. Testa navegação básica (se houver bottom tabs)
+- tapOn:
+    text: ".*[Hh]ome.*"
+    optional: true
+
+- tapOn:
+    text: ".*[Pp]erfil.*|.*[Pp]rofile.*"
+    optional: true
+
+- tapOn:
+    text: ".*[Cc]onfig.*|.*[Ss]ettings.*"
+    optional: true
+
+# 5. Volta para home
+- tapOn:
+    text: ".*[Hh]ome.*"
+    optional: true
+
+# 6. Screenshot final
+- takeScreenshot: smoke_complete

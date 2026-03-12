@@ -1,0 +1,49 @@
+# Login Flow Test
+# Testa o fluxo de autenticação do app
+
+appId: ${APP_ID}
+name: Login Flow
+
+---
+
+# Aguarda o app carregar
+- launchApp
+
+# Verifica se a tela de login está visível
+- assertVisible:
+    text: ".*[Ll]ogin.*"
+    optional: true
+
+# Preenche email
+- tapOn:
+    id: "login-email-input"
+    optional: true
+- tapOn:
+    text: ".*[Ee]mail.*"
+    optional: true
+- inputText: ${TEST_EMAIL}
+
+# Preenche senha
+- tapOn:
+    id: "login-password-input"
+    optional: true
+- tapOn:
+    text: ".*[Ss]enha.*|.*[Pp]assword.*"
+    optional: true
+- inputText: ${TEST_PASSWORD}
+
+# Clica no botão de login
+- tapOn:
+    id: "login-submit-button"
+    optional: true
+- tapOn:
+    text: ".*[Ee]ntrar.*|.*[Ll]ogin.*|.*[Ss]ign [Ii]n.*"
+    optional: true
+
+# Verifica se o login foi bem sucedido
+- assertVisible:
+    text: ".*[Hh]ome.*|.*[Dd]ashboard.*|.*[Pp]edidos.*|.*[Oo]rders.*"
+    timeout: 10000
+
+# Screenshot de sucesso
+- takeScreenshot: login_success

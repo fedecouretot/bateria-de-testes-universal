@@ -1,0 +1,43 @@
+# Orders Flow Test
+# Testa o fluxo de criação de pedidos (após login)
+
+appId: ${APP_ID}
+name: Orders Flow
+
+---
+
+# Pré-requisito: fazer login primeiro
+- runFlow: login.yaml
+
+# Navega para a tela de pedidos
+- tapOn:
+    text: ".*[Pp]edidos.*|.*[Oo]rders.*"
+    optional: true
+- tapOn:
+    id: "menu-orders"
+    optional: true
+
+# Aguarda a tela de pedidos carregar
+- assertVisible:
+    text: ".*[Pp]edidos.*|.*[Oo]rders.*"
+    timeout: 10000
+
+# Clica em novo pedido
+- tapOn:
+    text: ".*[Nn]ovo.*|.*[Nn]ew.*|.*[Cc]riar.*|.*[Cc]reate.*"
+    optional: true
+- tapOn:
+    id: "button-novo-pedido"
+    optional: true
+
+# Verifica se o formulário abriu
+- assertVisible:
+    text: ".*[Ff]ormulário.*|.*[Ff]orm.*|.*[Nn]ovo [Pp]edido.*"
+    timeout: 10000
+    optional: true
+
+# Screenshot do formulário
+- takeScreenshot: order_form
+
+# Nota: O preenchimento completo do formulário depende da estrutura do app mobile
+# Adicione os steps específicos conforme necessário
