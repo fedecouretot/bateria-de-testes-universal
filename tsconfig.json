@@ -26,11 +26,15 @@
     "setup/**/*",
     "helpers/**/*",
     "templates/**/*",
-    "configs/**/*"
+    "configs/**/*",
+    "cli/**/*",
+    "reports/**/*.ts"
   ],
   "exclude": [
     "node_modules",
     "dist",
-    "reports"
+    "reports/output",
+    "reports/html",
+    "reports/junit"
   ]
 }

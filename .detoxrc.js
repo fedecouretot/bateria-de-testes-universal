@@ -2,42 +2,38 @@
 module.exports = {
   testRunner: {
     args: {
-      '$0': 'jest',
-      config: 'e2e/jest.config.js',
+      $0: 'jest',
+      config: 'tests/mobile/jest.config.js',
     },
     jest: {
       setupTimeout: 120000,
     },
   },
-  
   apps: {
-    // iOS Debug
+    // iOS App
     'ios.debug': {
       type: 'ios.app',
-      binaryPath: 'ios/build/Build/Products/Debug-iphonesimulator/SeuApp.app',
-      build: 'xcodebuild -workspace ios/SeuApp.xcworkspace -scheme SeuApp -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build',
+      binaryPath: 'ios/build/Build/Products/Debug-iphonesimulator/YourApp.app',
+      build: 'xcodebuild -workspace ios/YourApp.xcworkspace -scheme YourApp -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build',
     },
-    // iOS Release
     'ios.release': {
       type: 'ios.app',
-      binaryPath: 'ios/build/Build/Products/Release-iphonesimulator/SeuApp.app',
-      build: 'xcodebuild -workspace ios/SeuApp.xcworkspace -scheme SeuApp -configuration Release -sdk iphonesimulator -derivedDataPath ios/build',
+      binaryPath: 'ios/build/Build/Products/Release-iphonesimulator/YourApp.app',
+      build: 'xcodebuild -workspace ios/YourApp.xcworkspace -scheme YourApp -configuration Release -sdk iphonesimulator -derivedDataPath ios/build',
     },
-    // Android Debug
+    // Android App
     'android.debug': {
       type: 'android.apk',
       binaryPath: 'android/app/build/outputs/apk/debug/app-debug.apk',
       build: 'cd android && ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug',
       reversePorts: [8081],
     },
-    // Android Release
     'android.release': {
       type: 'android.apk',
       binaryPath: 'android/app/build/outputs/apk/release/app-release.apk',
       build: 'cd android && ./gradlew assembleRelease assembleAndroidTest -DtestBuildType=release',
     },
   },
-  
   devices: {
     // iOS Simulators
     simulator: {
@@ -46,13 +42,13 @@ module.exports = {
         type: 'iPhone 15',
       },
     },
-    'simulator.iphone14': {
+    'iphone.14': {
       type: 'ios.simulator',
       device: {
         type: 'iPhone 14',
       },
     },
-    'simulator.ipad': {
+    'ipad.pro': {
       type: 'ios.simulator',
       device: {
         type: 'iPad Pro (12.9-inch) (6th generation)',
@@ -62,10 +58,16 @@ module.exports = {
     emulator: {
       type: 'android.emulator',
       device: {
+        avdName: 'Pixel_7_API_34',
+      },
+    },
+    'pixel.6': {
+      type: 'android.emulator',
+      device: {
         avdName: 'Pixel_6_API_33',
       },
     },
-    // Dispositivos físicos Android conectados
+    // Attached Device (físico)
     attached: {
       type: 'android.attached',
       device: {
@@ -73,9 +75,8 @@ module.exports = {
       },
     },
   },
-  
   configurations: {
-    // iOS
+    // iOS Configurations
     'ios.sim.debug': {
       device: 'simulator',
       app: 'ios.debug',
@@ -84,11 +85,7 @@ module.exports = {
       device: 'simulator',
       app: 'ios.release',
     },
-    'ios.ipad.debug': {
-      device: 'simulator.ipad',
-      app: 'ios.debug',
-    },
-    // Android
+    // Android Configurations
     'android.emu.debug': {
       device: 'emulator',
       app: 'android.debug',
@@ -97,41 +94,10 @@ module.exports = {
       device: 'emulator',
       app: 'android.release',
     },
+    // Physical Device
     'android.att.debug': {
       device: 'attached',
       app: 'android.debug',
-    },
-  },
-  
-  // Configurações de comportamento
-  behavior: {
-    init: {
-      exposeGlobals: true,
-    },
-  },
-  
-  // Configurações de artifacts (screenshots, logs, videos)
-  artifacts: {
-    rootDir: './e2e/artifacts',
-    plugins: {
-      screenshot: {
-        enabled: true,
-        shouldTakeAutomaticSnapshots: true,
-        keepOnlyFailedTestsArtifacts: true,
-        takeWhen: {
-          testStart: false,
-          testDone: true,
-        },
-      },
-      video: {
-        enabled: true,
-        keepOnlyFailedTestsArtifacts: true,
-      },
-      log: {
-        enabled: true,
-        keepOnlyFailedTestsArtifacts: false,
-      },
-      uiHierarchy: 'enabled',
     },
   },
 };

@@ -6,6 +6,7 @@ dist/
 
 # Test reports
 reports/
+reports/output/
 coverage/
 
 # IDE
@@ -26,6 +27,12 @@ npm-debug.log*
 .env
 .env.local
 .env.*.local
+
+# Credenciais de teste (NUNCA commitar)
+credentials.json
+credentials.*.json
+users.json
+*.credentials
 
 # Playwright
 /test-results/

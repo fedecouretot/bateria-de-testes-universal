@@ -1,0 +1,59 @@
+{
+  "mockClients": [
+    {
+      "CardCode": "C001",
+      "CardName": "TESTE CLIENT ABC LTDA",
+      "FederalTaxID": "12.345.678/0001-90",
+      "BPAddresses": [
+        {
+          "City": "São Paulo",
+          "State": "SP"
+        }
+      ]
+    },
+    {
+      "CardCode": "C002", 
+      "CardName": "TESTE CLIENT ABCD COMPANY",
+      "FederalTaxID": "98.765.432/0001-10",
+      "BPAddresses": [
+        {
+          "City": "Rio de Janeiro",
+          "State": "RJ"
+        }
+      ]
+    },
+    {
+      "CardCode": "C003",
+      "CardName": "TESTE CLIENT ABCDE SOLUTIONS",
+      "FederalTaxID": "11.222.333/0001-44",
+      "BPAddresses": [
+        {
+          "City": "Belo Horizonte", 
+          "State": "MG"
+        }
+      ]
+    }
+  ],
+  "searchScenarios": {
+    "singleRequest": {
+      "input": "ABC",
+      "expectedCalls": 1,
+      "expectedResults": 3
+    },
+    "cancellation": {
+      "firstInput": "ABC",
+      "secondInput": "ABCD", 
+      "expectedFinalCalls": 1,
+      "expectedResults": 2
+    },
+    "minimumChars": {
+      "inputs": ["A", "AB"],
+      "expectedCalls": 0
+    },
+    "responseHandling": {
+      "cancelledInput": "ABC",
+      "finalInput": "ABCD",
+      "shouldIgnoreCancelled": true
+    }
+  }
+}
